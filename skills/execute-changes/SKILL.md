@@ -77,6 +77,14 @@ If a fix materially changes the scope, call the Skill tool with `plan-changes` t
 
 **Completion Criteria**: `review-changes` has approved the changes, and its findings are resolved or explicitly deferred by the caller.
 
+### Step 6a: Ask council for a second opinion
+
+After the review loop is complete and before staging, call the Skill tool with `council` in review mode. Follow its roster and readiness checks, and give it the same complete change scope and approved plan. Council reports findings but does not edit the work or decide which suggestions to accept.
+
+Consider each finding against the plan, scope, and evidence. Resolve, challenge, or defer it with a reason. If a finding materially changes the approved scope, revise the plan and confirm it with the caller before proceeding. You may summon council again to check a fix or challenge your reasoning, but consensus is not required.
+
+**Completion Criteria**: The configured council has completed its review, and you have considered and recorded the disposition of its findings without silently changing the approved scope.
+
 ### Step 7: Prepare one staged change set for the human
 
 After review approves the changes, confirm that every local commit since the starting commit is a checkpoint commit for this plan and has not been pushed or shared. Use a soft reset to move the branch back to the starting commit without discarding the changes. Then stage only the files changed for this plan. This removes the checkpoint commits and leaves one complete change set staged for the human to review and commit. Do not create a final commit or push the branch.

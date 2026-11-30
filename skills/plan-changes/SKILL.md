@@ -81,6 +81,7 @@ Before drafting the plan, produce a visual proposal so the approved look and beh
 
 * Make it look like the real app. Reuse the project's design system and real components where they exist. Use mock data only, with no real side effects. Choose the medium that best shows the work, and say which style source you reused.
 * Cover the state families that apply: data, interaction, form, content, system, and recovery. A missing state becomes part of the spec. Write the behavior as a short list. Add a Mermaid state diagram only when the flow branches.
+* Before presenting the initial proposal, call the Skill tool with `council` in advise mode. Follow its roster and readiness checks and give it the proposal and the decision it should inform. Consider its feedback using your own judgment. User-requested mock revisions do not automatically require another consultation.
 * Present it with the `walkthrough-changes` skill, one screen or state at a time.
 * Get explicit approval for the proposal on its own. Approving the mock is not approving the plan, and finishing the walkthrough is not approval either.
 * Record the approved screenshot and the interaction spec in the plan's **Visual proposal** section.
@@ -97,6 +98,8 @@ The mock is throwaway. It never becomes the production implementation. Its job i
 **Completion Criteria**: For a browser-visible change, the visual proposal is approved and recorded, or the change is confirmed to have no browser-visible surface. When a live preview is offered, the URL is reachable or the gap is named.
 
 ### Step 5: Draft the plan
+
+After the user and you have aligned on the direction, and before writing the final plan, call the Skill tool with `council` in advise mode. Follow its roster and readiness checks and give it the agreed direction and the decision it should inform. Consider its findings yourself. If a finding would change the agreed direction, discuss it with the user before proceeding. The council does not approve the plan or make the decision for the user.
 
 Fill every section of the plan template below. Do not code. Save your plan as a single Markdown file in the repo/folder you are working in named `<SCOPE_SUMMARY>_PLAN.md`.
 
