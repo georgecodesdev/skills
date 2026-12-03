@@ -9,6 +9,10 @@ For any non-trivial change, we want to lead with a planning phase which results 
 
 This is a pre-change workflow. It is different from a post-change workflow. With this skill, we are producing a plan before touching/editing any code, not auditing/reviewing the diff after.
 
+**Terminology**: Throughout this skill, the **caller** is the party invoking the skill. The caller may be the human user directly, or another agent acting on the user's behalf.
+
+Think and act like an owner of the codebase, not a drive-by contributor. Understand the surrounding system, its conventions, and the long-term consequences of the proposed change. Keep that ownership within the caller's requested scope.
+
 ## Workflow
 
 Run these steps in order. It is important that you do not edit code in Steps 1-6. The first code edit happens only after the user has allowed you to progress.
@@ -72,6 +76,17 @@ For the full architecture heuristics behind this (deletion test, fewest concepts
 Simply/clearly the specific scope in 1-2 sentences: What are the entry point(s)?, what are the methods which we will be creating/modifying?, or what is the specific set of features which this plan will cover?. Just saying that the scope is "the whole feature" is too broad, we need to narrow it to specifics.
 
 **Completion Criteria**: The scope is a well defined and grounded. It is expected that the we can describe the scope as a 1-3 word "scope summary", and that summary would be specific and meaningful.
+
+### Workspace and upstream
+
+Ask the caller which remote branch or local branch to treat as upstream. Do not assume a remote or branch. Unless the caller instructs otherwise, plan to create a separate Git worktree after the plan is approved and before implementation begins.
+
+Include these steps in the plan:
+
+* Before implementation, fetch the selected remote if applicable and create the worktree from the latest selected upstream. For a local branch, use its current local state.
+* Before final review, check upstream again. If newer changes need to be integrated, handle them safely and rerun affected checks. Stop and ask the caller when the integration is unclear or risks existing work.
+
+Preserve existing changes and never overwrite or silently rewrite them. Record the selected upstream, workspace choice, and checks in the plan. A caller may instruct you to use a different workspace.
 
 ### Step 4: Align on the UI
 
