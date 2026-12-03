@@ -178,6 +178,7 @@ It is expected that you internalize and apply the readability guidelines outline
   * Prefer types which communicate the real shape and constraints of the data.
   * Avoid type machinery which is technically precise but makes ordinary use of the code difficult to understand.
   * Type assertions should not be used to silence a mismatch which should instead be represented correctly.
+  * When an assertion is necessary, check what makes it valid. Follow the value to the validation, invariant, or contract the assertion relies on.
 
 * **Local duplication does not obscure the source of truth**:
 
@@ -283,6 +284,12 @@ It is expected that you internalize and apply the regression/deployment risk gui
   * Determine what happens when newly introduced operations fail.
   * Look for swallowed errors, changed exception behavior, missing cleanup, incomplete rollback, or failures which can leave state partially applied.
   * A happy-path implementation is not sufficient if realistic failures can destabilize an existing codepath.
+
+* **Performance remains safe at realistic scale**:
+
+  * Consider how the work and memory used by the changed code grow with realistic input sizes.
+  * Look for repeated copying of growing collections, avoidable repeated work, or other changes which could cause a meaningful slowdown or increase in memory use.
+  * Ground a finding in a plausible workload or concrete impact. Do not flag a theoretically less efficient expression when it is unlikely to matter in practice.
 
 * **Deployment compatibility is considered**:
 
