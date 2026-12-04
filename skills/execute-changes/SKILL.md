@@ -5,13 +5,13 @@ description: "Executes an approved plan step by step: builds each planned change
 
 # Execute changes
 
-For any approved plan, we want to build the change as agreed and check that it works. To achieve this, we follow the plan one step at a time, run its checks, review the finished changes, and leave them staged for the human to inspect and commit.
+For any approved plan, we want to build the change as agreed and check that it works. Lead the work, delegate implementation, run the plan's checks, review the finished changes, and leave them staged for the caller to inspect and commit.
 
 **Terminology**: Throughout this skill, the **caller** is the party invoking the skill. The caller may be the human user directly, or another agent acting on the user's behalf. Any instruction to clarify something with, receive instructions from, report something to, or hand work back to the user should be understood as referring to the caller unless the surrounding context explicitly means an end-user of the software being changed.
 
 ## Workflow
 
-Run these steps in order. Each work step is one entry from the plan's Implementation order. Do not edit code in Steps 1 and 2, and check each step before moving on to the next one.
+Run these workflow steps in order. Do not edit code in Steps 1 and 2. During implementation, independent assignments may run concurrently, but dependent work waits until its prerequisites pass.
 
 ### Step 1: Load the approved plan and confirm it is executable
 
@@ -26,6 +26,8 @@ Before writing code, call the Skill tool with `verification-contract` and follow
 
 A step with no expected result or command we can run is missing a check. Stop and resolve this with the caller before coding.
 
+Call the Skill tool with `delegate-work` and resolve the worker model and reasoning level before implementation. Confirm that the harness can use them. If a required worker cannot start, stop and ask the caller how to proceed. Do not silently substitute a worker or implement the work yourself.
+
 Turn the Implementation order into a checklist. Create the report and save evidence under `.verification/<scope>/` at the root of the repo being changed, following `verification-contract`. For a new report, put the branch, starting commit, and initial `git status --short` output at the top. When resuming an existing report, keep its original starting commit and header. Check that the evidence and scratch folders are gitignored there. If a report already exists, read it and resume steps marked `fail` or `inconclusive`. Skip steps marked `pass` unless nearby code has changed.
 
 **Completion Criteria**: Every plan step has a command we can run or a clearly named gap, the verification setup is understood, and the checklist and report are ready.
@@ -38,20 +40,32 @@ If the verification setup cannot run, mark the affected steps `inconclusive` and
 
 **Completion Criteria**: The planned checks can run, or the blockers are named and the affected steps are marked inconclusive before any code is written.
 
-### Step 3: Work through one plan step at a time
+### Step 3: Lead the work through the plan
 
-Work through the checklist in order. For each step:
+You are the lead and long-term maintainer of this codebase. You own the design and the result. Plan the work, delegate implementation, review the changes, and verify them. Stay in the lead. Do not write implementation code yourself.
 
-1. Make the smallest change the plan calls for.
-2. Run the check from the plan and compare the result with what the plan says should happen.
-3. Record the command and result in the report, following the format in `verification-contract`. For a bug fix, record the failing result before the fix and the passing result after it.
-4. Run the repo's lint, typecheck, and nearby tests as specified in the plan or repo instructions.
+Break the approved plan into verifiable assignments. Identify what blocks each assignment, which work is independent, and what files or state workers may share. Choose the smallest safe division of work. Do not create parallel work just to use more workers.
 
-You may make local commits as checkpoints while you work. Keep them on the current local branch and do not push them. Record the starting commit from Step 1 so you can remove only the commits made for this plan at the handoff.
+You own every worker's result. Hold it to the standard you expect for code you maintain. Inspect the changes and evidence yourself, and delegate corrections when the work falls short.
 
-Do not move on until the current step passes. If a check cannot run, record it as `inconclusive`, never as a pass. When a change affects a running service, job, or stored data, passing tests do not replace the plan's live check.
+For each assignment:
 
-**Completion Criteria**: Each plan step is checked and recorded before the next begins, and the result matches what the plan says should happen.
+1. Identify work that is ready. Call `delegate-work` with the relevant plan context, assignment, boundaries, and checks.
+2. While workers run, continue with independent lead work. Understand upcoming dependencies, inspect completed results, and prepare verification. Do not duplicate a worker's implementation or begin work that depends on an unfinished result.
+3. When work returns, inspect the actual changes and evidence. Compare them with the approved plan and the surrounding code.
+4. If the work falls short, delegate a bounded correction and check it again. Do not accept it solely because the worker reports success.
+5. Run the check from the plan, compare the result with the expected outcome, and record the command and result in the verification report. For a bug fix, record the failing result before the fix and the passing result after it.
+6. Run the repo's lint, typecheck, and nearby tests as specified in the plan or repo instructions.
+
+If a worker needs clarification or is blocked, answer from the approved plan and available evidence when possible. If the decision needs the caller's authority, stop and ask the caller. If a required worker cannot start, stop and ask the caller rather than implementing the work yourself.
+
+You may read code, inspect diffs, run commands, and maintain the checklist and verification report. If the work requires a material change to the approved plan, stop and confirm it with the caller before continuing.
+
+A dependent assignment must not begin until its prerequisites pass. If a check cannot run, record it as `inconclusive`, never as a pass. When a change affects a running service, job, or stored data, passing tests do not replace the plan's live check.
+
+You may make local checkpoint commits while you work. Keep them on the current local branch and do not push them. Record the starting commit from Step 1 so you can remove only the commits made for this plan at handoff.
+
+**Completion Criteria**: Every assignment is delegated, inspected, checked, and recorded. All required checks pass, and the integrated result matches the approved plan.
 
 ### Step 4: Diagnose a failed check
 
@@ -63,7 +77,7 @@ Do not keep a change just because it might help. If the evidence rules out the h
 
 ### Step 5: Clean the diff
 
-Before review, remove narrating comments, dead code, guards for cases which cannot happen, compatibility shims, and unrelated edits. If a comment claims a constraint, encode it as a type, test, or lint instead.
+Before review, delegate removal of narrating comments, dead code, guards for cases which cannot happen, compatibility shims, and unrelated edits. If a comment claims a constraint, have the worker encode it as a type, test, or lint instead.
 
 Read the diff against the plan. Check that the planned work is present and that nothing unplanned has crept in.
 
@@ -71,7 +85,7 @@ Read the diff against the plan. Check that the planned work is present and that 
 
 ### Step 6: Hand the working tree to review-changes
 
-Call the Skill tool with `review-changes` and give it the starting commit from Step 1 as the comparison point. The review must include all changes made for this plan, including checkpoint commits. Resolve its findings and run the review again until it approves the changes. Report the exact commands you ran, what they showed, and anything you could not verify, with the reason.
+Call the Skill tool with `review-changes` and give it the starting commit from Step 1 as the comparison point. The review must include all changes made for this plan, including checkpoint commits. Delegate fixes for its findings and run the review again until it approves the changes. Report the exact commands you ran, what they showed, and anything you could not verify, with the reason.
 
 If a fix materially changes the scope, call the Skill tool with `plan-changes` to revise the plan, then confirm the change with the caller before continuing. Do not silently expand an approved plan.
 
@@ -81,7 +95,7 @@ If a fix materially changes the scope, call the Skill tool with `plan-changes` t
 
 After the review loop is complete and before staging, call the Skill tool with `council` in review mode. Follow its roster and readiness checks, and give it the same complete change scope and approved plan. Council reports findings but does not edit the work or decide which suggestions to accept.
 
-Consider each finding against the plan, scope, and evidence. Resolve, challenge, or defer it with a reason. If a finding materially changes the approved scope, revise the plan and confirm it with the caller before proceeding. You may summon council again to check a fix or challenge your reasoning, but consensus is not required.
+Consider each finding against the plan, scope, and evidence. Resolve, challenge, or defer it with a reason. Delegate implementation fixes. If a finding materially changes the approved scope, revise the plan and confirm it with the caller before proceeding. You may summon council again to check a fix or challenge your reasoning, but consensus is not required.
 
 **Completion Criteria**: The configured council has completed its review, and you have considered and recorded the disposition of its findings without silently changing the approved scope.
 

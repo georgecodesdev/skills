@@ -9,20 +9,47 @@ This skill gives `plan-changes`, `execute-changes`, `review-changes`, `diagnose-
 
 ## The idea
 
-Delegation helps in two ways. A subagent can handle a long read or search so it does not crowd the main thread. It can also take an independent task so the work can move in parallel. You still own the result.
+Delegation gives a worker a bounded job while you keep responsibility for the result. Use it for implementation, exploration, bulk reading, or verification in a focused context. You still check the result and decide what happens next.
 
 Give the subagent one clear job, the context it needs, and a clear description of what to send back. Ask for findings and evidence, not a transcript.
 
-## When to delegate
+## Configure workers
 
-Delegate when the work is:
+When the calling workflow does not specify a model and reasoning level, read `~/.delegate-work.json` and use its worker defaults:
 
-* **Exploration**: tracing a call path, understanding a subsystem, or checking documentation.
-* **Bulk**: reading a large diff, a long log, many files, or many sources.
-* **Independent**: work that can run alongside yours without touching the same edits.
-* **A check**: verifying a built artifact, branch, or running service.
+```json
+{
+  "worker": {
+    "model": "provider/model-id",
+    "reasoning": "high"
+  }
+}
+```
 
-Size matters when you are moving a lot of reading out of the main thread. A small, scoped write or edit can also go to a subagent when it is independent and you can check the result.
+Use the same defaults for single and swarm workers. An explicit model and reasoning level from the calling workflow takes precedence.
+
+Confirm that the current harness can select the required model and reasoning level. A model listing alone does not prove that a worker can run. If the required configuration is missing, ask the caller which model and reasoning level to use before creating it. If the configuration is malformed, or the selected model or level cannot be used, stop and report the problem. Do not silently substitute another model or reasoning level.
+
+## Modes
+
+### Single
+
+**Single** is the default. Give one worker a bounded assignment when the work is coupled or can be handled safely by one owner.
+
+### Swarm
+
+**Swarm** runs multiple workers concurrently for a bounded outcome. Use it when concurrency adds value and the assignments can be coordinated safely. Choose the shape before starting:
+
+* **Partition**: give each worker a distinct slice. Define the required coverage and how the results fit together.
+* **Comparison**: give workers the same assignment. Define how their results will be compared or selected before they start.
+
+Define the outcome and what counts as complete before starting. Give each worker a standalone brief. For a partition, name every required slice and give each slice an owner. For a comparison, state the selection rule before launching workers.
+
+Before starting concurrent work, identify shared files, Git state, and verification resources such as databases, ports, and fixtures. Give workers separate targets where practical. When a resource genuinely must be shared, use a safe coordination mechanism or run the affected work in order. Do not rely on instructions alone to prevent collisions. Do not require a separate worktree when another arrangement safely isolates the work.
+
+Start independent workers concurrently. Collect each result and check it against its assignment. A missing, failed, or blocked worker is a gap, not a pass.
+
+Bring the results together and check the combined outcome. Report unresolved issues, missing coverage, and any decisions the caller needs to make. You own the outcome in either mode. A swarm does not take over the plan or decide when the overall work is complete.
 
 ## Give the subagent a brief
 
@@ -41,13 +68,13 @@ Point to the plan, spec, notes, commit, or diff command instead of pasting a fil
 
 If later subagents will need the results of an exploration, ask the first subagent to save its notes in a file. Point the next brief to that file instead of repeating the same reading.
 
-When several subagents are writing at once, give each a separate set of files or a clearly separate part of the work. If their scopes overlap, run them in order or give the shared files to one subagent. A separate branch or worktree can help, but is not required.
+Tell the worker to bring questions and blockers to you. Answer from the agreed scope and available evidence when possible. If the question needs the caller's decision, stop and ask the caller. Preserve the assignment's read-only or writing permissions.
 
 ## Sequence the work
 
 Start the work that is ready. When a result comes back, check what it unblocked and start that next. Work that depends on an unfinished result waits.
 
-Run independent work at the same time. Keep going on the parts that do not depend on it.
+Run independent work at the same time when swarm mode is appropriate. Keep going on the parts that do not depend on it.
 
 When a round of findings needs fixes, treat the round as one job and send it to one subagent. Sending each finding to a different subagent splits the context and can create conflicts.
 
