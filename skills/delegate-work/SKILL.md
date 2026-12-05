@@ -15,7 +15,7 @@ Give the subagent one clear job, the context it needs, and a clear description o
 
 ## Configure workers
 
-When the calling workflow does not specify a model and reasoning level, read `~/.delegate-work.json` and use its worker defaults:
+When the calling workflow does not specify a model and reasoning level, read the `worker` settings from `~/.agent-workflow.json` and use them as defaults:
 
 ```json
 {

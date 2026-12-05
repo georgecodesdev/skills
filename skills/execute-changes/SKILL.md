@@ -1,6 +1,6 @@
 ---
 name: execute-changes
-description: "Executes an approved plan step by step: builds each planned change, runs the plan's checks on the real system, reviews the changes, and leaves the approved work staged for the caller. Use this after plan-changes has been approved, or when the user says phrases like \"start implementing\", \"execute the plan\", \"go for it\", \"build this\", or \"work through the plan\". The plan is the fixed input, so this skill does not re-plan or redesign."
+description: "Runs the technical execution of an approved plan as the orchestrator: delegates implementation, runs checks, reviews the work, and leaves it staged for the caller. For a caller's request to execute an approved plan, use approved-plan-workflow, which starts this skill. The plan is the fixed input, so this skill does not re-plan or redesign."
 ---
 
 # Execute changes

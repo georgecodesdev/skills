@@ -17,7 +17,7 @@ Run these steps in order. Council does not edit the reviewed work or decide whic
 
 The caller supplies the mode and its inputs. State the mode, exact scope, and intent. If an input is missing, resolve it with the caller rather than guessing a default scope. See **Modes** below for what each mode needs.
 
-Read `~/.council.json`. It contains a `members` array, with a `model` and `reasoning` string for each counselor. The model identifies the provider and model. The reasoning value is the level that counselor must use.
+Read the `council.members` array from `~/.agent-workflow.json`, with a `model` and `reasoning` string for each counselor. The model identifies the provider and model. The reasoning value is the level that counselor must use.
 
 Confirm the roster is valid and each configured model and reasoning level can be selected in the current harness. Use the harness's own mechanism to select them. A model listing alone does not prove that a counselor can run.
 
