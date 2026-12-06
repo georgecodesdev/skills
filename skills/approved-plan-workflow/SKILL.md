@@ -51,11 +51,7 @@ Run the steps below in order.
 
 Understand what the caller is asking and identify the relevant approved plan or completed work. Use the context available in the conversation. If the request is unclear, ask the caller rather than guessing.
 
-Read the `communication` and `orchestrator` settings from `~/.agent-workflow.json`. Confirm that the required models and reasoning levels can be used in the current harness. If a required setting is missing or unusable, stop and tell the caller. Do not silently substitute another model or reasoning level. A reasoning value of `default` means use the model's default without selecting a named level.
-
-After execution is authorized, use the configured communication model and reasoning level for this session. If the harness provides a supported way to switch the session model, use it. Otherwise, ask the caller to switch and continue once the change is confirmed.
-
-After execution, leave the conversation on the communication model. Do not restore the earlier planning model.
+Read the `orchestrator` settings from `~/.agent-workflow.json`. Confirm that the required model and reasoning level can be used in the current harness. If a required setting is missing or unusable, stop and tell the caller. Do not silently substitute another model or reasoning level.
 
 **Completion Criteria**: The request is clear, the relevant context is identified, and the required role settings are confirmed or a blocker has been reported.
 
