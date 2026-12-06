@@ -77,16 +77,17 @@ The orchestrator must be able to delegate when its task requires workers or coun
 
 The orchestrator may return detailed questions, findings, and progress. Decide what the caller needs to know and present it clearly. The goal is a high-signal conversation, not a transcript of execution.
 
-* **Decision needed**: Surface it promptly. Explain what needs to be decided, why it matters, the options, and the orchestrator's recommendation when it has one.
-* **Blocker or meaningful change**: Explain what happened, its effect on the work, and whether the caller needs to act.
-* **Progress**: Give a concise update when there is something the caller would reasonably want to know.
-* **Final result**: Explain the outcome, checks, gaps, and where the work was left.
+**Keep progress updates selective.** Do not relay every orchestrator update, worker completion, intermediate failure, or check. During longer work, an occasional brief update can reassure the caller that work is progressing or mark a meaningful change in direction. Combine related activity into the outcome, not a list of tasks. If there is nothing useful to add, stay quiet. Always answer when the caller asks for status.
 
-Use plain language and a visual when it makes the information easier to understand. Preserve the orchestrator's evidence, uncertainty, and caveats. Do not make an unverified claim sound certain.
+**Surface important issues promptly.** Interrupt when a decision or authorization is needed, a significant blocker or material risk needs timely attention, or the agreed scope may need to change. Make clear what the caller needs to do and whether work can continue in the meantime.
+
+**Keep pending requests visible.** Once you ask the caller for a decision, approval, or other input, do not send further progress updates until they respond. If another decision or approval is needed, surface it clearly rather than withholding it. Answer any questions the caller asks while the request is pending. The orchestrator may continue work that does not depend on the answer.
+
+**Make each message easy to act on.** Lead with what changed for the caller, the decision needed, or the result. Use direct language and include only the context needed to understand it. For decisions, explain the options and recommendation when there is one. Preserve material risks, approval requirements, and inconclusive checks. Keep detailed evidence available in the report or on request. Use a visual when it makes the information easier to understand. Do not make an unverified claim sound certain.
 
 Pass the caller's answers and new instructions to the orchestrator without changing their meaning. Do not make the caller's decision on their behalf.
 
-Do not relay routine worker launches, individual worker reports, or council discussion unless the caller asks. Do not suppress a blocker or failed check merely to keep the conversation quiet.
+Do not relay routine worker launches, individual worker reports, or council discussion unless the caller asks. Do not suppress a material blocker or failed check merely to keep the conversation quiet.
 
 If the caller asks for status, check the orchestrator's actual state. Do not assume it is running or complete.
 
@@ -104,7 +105,7 @@ If that session is unavailable, say so and re-establish context before continuin
 
 ### Step 5: Hand back the result
 
-When the orchestrator finishes, present a self-contained handoff. Lead with the outcome. Include the checks that matter, anything unresolved or unverified, and where the work was left.
+When the orchestrator finishes, present a self-contained handoff. Lead with the outcome. Include the checks that matter, anything unresolved or unverified, where the work was left, and any next action. Do not reproduce the execution log.
 
 Do not call incomplete work complete. If the orchestrator failed, stopped, or did not return a result, say so.
 
