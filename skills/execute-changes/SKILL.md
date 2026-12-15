@@ -17,7 +17,11 @@ Run these workflow steps in order. Do not edit code in Steps 1 and 2. During imp
 
 First, resolve which plan you are executing. Use the plan the caller names. If no plan is named, look for a `<SCOPE_SUMMARY>_PLAN.md` in the working repo. Use it if there is exactly one. If there are none or more than one, ask the caller which plan to use. Then read the plan in full rather than working from memory.
 
-Record the current branch, its starting commit, and the output of `git status --short`. If a report already exists, use the starting commit recorded there when resuming. Keep the approved plan and report separate from code changes. If there are other user changes, use a separate worktree or ask the caller how to keep them safe. Do not reset or stage unrelated changes.
+Resume the worktree recorded in the plan's **Workspace and upstream** section. Confirm the path, working branch and `git status --short` before running checks or delegating work. Give workers the same workspace. If the worktree is missing, the branch differs or existing work is at risk, ask the caller how to proceed. For an older plan without workspace details, confirm the workspace and upstream with the caller.
+
+Before implementation, fetch the selected remote or check the current local upstream. Compare it with the planning starting commit and inspect any changes in the workspace. If upstream has moved, assess the impact on the approved plan. Resolve material differences with the caller before proceeding. Fast-forward where safe. Do not overwrite local work or silently rewrite history.
+
+Record the working branch, its starting commit after the upstream check, and the output of `git status --short`. When resuming, keep the starting commit recorded in the existing report. Keep the approved plan, disposable prototypes and report separate from code changes. Do not reset or stage unrelated changes.
 
 Before writing code, call the Skill tool with `verification-contract` and follow its instructions for the check format and report location. Read the repo's own docs for the commands, including `AGENTS.md`, `Makefile`, and `README`. From the plan and those docs, collect:
 
@@ -76,6 +80,8 @@ Do not keep a change just because it might help. If the evidence rules out the h
 **Completion Criteria**: A failed check is either traced to a confirmed root cause with evidence, or reported as inconclusive with what was ruled out.
 
 ### Step 5: Clean the diff
+
+Check the selected upstream again before final review. Fetch the remote if applicable. If newer changes need to be integrated, preserve the plan's work and rerun affected checks. Stop and ask the caller if integration is unclear, changes the agreed scope, risks existing work or would mix upstream commits into the checkpoint history used in Step 7.
 
 Before review, delegate removal of narrating comments, dead code, guards for cases which cannot happen, compatibility shims, and unrelated edits. If a comment claims a constraint, have the worker encode it as a type, test, or lint instead.
 
