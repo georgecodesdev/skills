@@ -29,7 +29,7 @@ If the roster is missing or malformed, a level cannot be applied, or a counselor
 
 For completed work, handle known issues and outstanding comments within the approved scope and run relevant checks before asking the council for feedback. If the user has decided to replace the current implementation, do not fix issues in the parts being discarded just to prepare for council feedback. Continue to record any known issues that affect the proposed replacement. Record checks that could not run and known issues that remain, with reasons. Decide whether the council can still give useful feedback. A missing check is not a pass.
 
-Call the Skill tool with `verification-contract` for the baseline header, report, evidence location, and inconclusive checks. Record the contents of the reviewed scope before the round, including staged, unstaged, and selected untracked files. Preserve paths and file types. `git status` alone cannot show whether an already-modified file changed again.
+Use the `verification-contract` skill for the baseline header, report, evidence location, and inconclusive checks. Record the contents of the reviewed scope before the round, including staged, unstaged, and selected untracked files. Preserve paths and file types. `git status` alone cannot show whether an already-modified file changed again.
 
 Use the `verification-contract` skill for the shared format and rules. Fill in the setup for this council round:
 
@@ -42,7 +42,7 @@ Council verification setup
   Stop:        how to stop services started for the round
 ```
 
-Call the Skill tool with `delegate-work` for the subagent brief and handoff. Give every counselor the same task, scope, intent, and applicable checks. For a follow-up, also give each counselor its own history as described in **Following up**.
+Use the `delegate-work` skill for the subagent brief and handoff. Give every counselor the same task, scope, intent, and applicable checks. For a follow-up, also give each counselor its own history as described in **Following up**.
 
 **Completion Criteria**: The scope and its contents are recorded, known gaps are named, and every counselor has a brief for the same work.
 

@@ -7,7 +7,7 @@ description: "Walks a user through a plan or completed change one part at a time
 
 For a plan or completed change, explain the work in the order a person would understand it. Show one part, ground it in the real files and methods, and stop before moving on. This is a presentation workflow, not implementation, planning, or review.
 
-Use this skill from `plan-changes` before approval, or from `execute-changes` after the work is staged.
+Use this skill from `plan-changes` before approval, or from `execute-changes` after handoff.
 
 **Terminology**: Throughout this skill, the **caller** is the party invoking the skill. The caller may be the human user directly, or another agent acting on the user's behalf. Any instruction to clarify something with, receive instructions from, report something to, or hand work back to the user should be understood as referring to the caller unless the surrounding context explicitly means an end-user of the software being changed.
 

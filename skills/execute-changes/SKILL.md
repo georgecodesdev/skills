@@ -1,11 +1,11 @@
 ---
 name: execute-changes
-description: "Runs the technical execution of an approved plan as the orchestrator: delegates implementation, runs checks, reviews the work, and leaves it staged for the caller. For a caller's request to execute an approved plan, use approved-plan-workflow, which starts this skill. The plan is the fixed input, so this skill does not re-plan or redesign."
+description: "Runs the technical execution of an approved plan as the orchestrator: delegates implementation, runs checks, reviews the work and submits a draft review by default. For a caller's request to execute an approved plan, use approved-plan-workflow, which starts this skill. The plan is the fixed input, so this skill does not re-plan or redesign."
 ---
 
 # Execute changes
 
-For any approved plan, we want to build the change as agreed and check that it works. Lead the work, delegate implementation, run the plan's checks, review the finished changes, and leave them staged for the caller to inspect and commit.
+For any approved plan, we want to build the change as agreed and check that it works. Lead the work, delegate implementation, run the plan's checks, review the finished changes and follow through on the submitted review.
 
 **Terminology**: Throughout this skill, the **caller** is the party invoking the skill. The caller may be the human user directly, or another agent acting on the user's behalf. Any instruction to clarify something with, receive instructions from, report something to, or hand work back to the user should be understood as referring to the caller unless the surrounding context explicitly means an end-user of the software being changed.
 
@@ -21,16 +21,16 @@ Resume the worktree recorded in the plan's **Workspace and upstream** section. C
 
 Before implementation, fetch the selected remote or check the current local upstream. Compare it with the planning starting commit and inspect any changes in the workspace. If upstream has moved, assess the impact on the approved plan. Resolve material differences with the caller before proceeding. Fast-forward where safe. Do not overwrite local work or silently rewrite history.
 
-Record the working branch, its starting commit after the upstream check, and the output of `git status --short`. When resuming, keep the starting commit recorded in the existing report. Keep the approved plan, disposable prototypes and report separate from code changes. Do not reset or stage unrelated changes.
+Record the working branch, its starting commit after the upstream check, and the output of `git status --short`. When resuming, keep the starting commit recorded in the existing report. Keep the approved plan, disposable prototypes and report separate from code changes. Preserve unrelated work.
 
-Before writing code, call the Skill tool with `verification-contract` and follow its instructions for the check format and report location. Read the repo's own docs for the commands, including `AGENTS.md`, `Makefile`, and `README`. From the plan and those docs, collect:
+Before writing code, use the `verification-contract` skill for the check format and report location. Read the repo's own docs for the commands, including `AGENTS.md`, `Makefile`, and `README`. From the plan and those docs, collect:
 
 * The plan's **Verification setup**, which says how to start the system, tell when it is ready, use the feature, save results, and stop what was started.
 * The **Check** block for every step in the Implementation order.
 
 A step with no expected result or command we can run is missing a check. Stop and resolve this with the caller before coding.
 
-Call the Skill tool with `delegate-work` and resolve the worker model and reasoning level before implementation. Confirm that the harness can use them. If a required worker cannot start, stop and ask the caller how to proceed. Do not silently substitute a worker or implement the work yourself.
+Use the `delegate-work` skill and resolve the worker model and reasoning level before implementation. Confirm that the harness can use them. If a required worker cannot start, stop and ask the caller how to proceed. Do not silently substitute a worker or implement the work yourself.
 
 Turn the Implementation order into a checklist. Create the report and save evidence under `.verification/<scope>/` at the root of the repo being changed, following `verification-contract`. For a new report, put the branch, starting commit, and initial `git status --short` output at the top. When resuming an existing report, keep its original starting commit and header. Check that the evidence and scratch folders are gitignored there. If a report already exists, read it and resume steps marked `fail` or `inconclusive`. Skip steps marked `pass` unless nearby code has changed.
 
@@ -54,7 +54,7 @@ You own every worker's result. Hold it to the standard you expect for code you m
 
 For each assignment:
 
-1. Identify work that is ready. Call `delegate-work` with the relevant plan context, assignment, boundaries, and checks.
+1. Identify work that is ready. Use the `delegate-work` skill with the relevant plan context, assignment, boundaries, and checks.
 2. While workers run, continue with independent lead work. Understand upcoming dependencies, inspect completed results, and prepare verification. Do not duplicate a worker's implementation or begin work that depends on an unfinished result.
 3. When work returns, inspect the actual changes and evidence. Compare them with the approved plan and the surrounding code.
 4. If the work falls short, delegate a bounded correction and check it again. Do not accept it solely because the worker reports success.
@@ -67,13 +67,15 @@ You may read code, inspect diffs, run commands, and maintain the checklist and v
 
 A dependent assignment must not begin until its prerequisites pass. If a check cannot run, record it as `inconclusive`, never as a pass. When a change affects a running service, job, or stored data, passing tests do not replace the plan's live check.
 
-You may make local checkpoint commits while you work. Keep them on the current local branch and do not push them. Record the starting commit from Step 1 so you can remove only the commits made for this plan at handoff.
+Record the upstream revision the checks ran against in the verification report. Update it after integrating upstream changes and rerunning the affected checks. Keep it separate from the original starting commit.
+
+You may make local checkpoint commits while you work. Keep them on the current local branch and do not push them. Record which commits belong to this plan.
 
 **Completion Criteria**: Every assignment is delegated, inspected, checked, and recorded. All required checks pass, and the integrated result matches the approved plan.
 
 ### Step 4: Diagnose a failed check
 
-When a check fails and the cause is not obvious, call the Skill tool with `diagnose-changes`. It will help reproduce the failure, find its cause, and verify the fix with runtime evidence.
+When a check fails and the cause is not obvious, use the `diagnose-changes` skill. It will help reproduce the failure, find its cause, and verify the fix with runtime evidence.
 
 Do not keep a change just because it might help. If the evidence rules out the hypothesis behind it, revert that change.
 
@@ -91,35 +93,37 @@ Read the diff against the plan. Check that the planned work is present and that 
 
 ### Step 6: Hand the working tree to review-changes
 
-Call the Skill tool with `review-changes` and give it the starting commit from Step 1 as the comparison point. The review must include all changes made for this plan, including checkpoint commits. Delegate fixes for its findings and run the review again until it approves the changes. Report the exact commands you ran, what they showed, and anything you could not verify, with the reason.
+Use the `review-changes` skill and give it the starting commit from Step 1 as the comparison point. The review must include all changes made for this plan, including checkpoint commits. Delegate fixes for its findings and run the review again until it approves the changes. Report the exact commands you ran, what they showed, and anything you could not verify, with the reason.
 
-If a fix materially changes the scope, call the Skill tool with `plan-changes` to revise the plan, then confirm the change with the caller before continuing. Do not silently expand an approved plan.
+If a fix materially changes the scope, use the `plan-changes` skill to revise the plan, then confirm the change with the caller before continuing. Do not silently expand an approved plan.
 
 **Completion Criteria**: `review-changes` has approved the changes, and its findings are resolved or explicitly deferred by the caller.
 
 ### Step 6a: Ask council for a second opinion
 
-After the review loop is complete and before staging, call the Skill tool with `council` in review mode. Follow its roster and readiness checks, and give it the same complete change scope and approved plan. Council reports findings but does not edit the work or decide which suggestions to accept.
+After the internal review loop is complete, use the `council` skill in review mode. Follow its roster and readiness checks, and give it the same complete change scope and approved plan. Council reports findings but does not edit the work or decide which suggestions to accept.
 
 Consider each finding against the plan, scope, and evidence. Resolve, challenge, or defer it with a reason. Delegate implementation fixes. If a finding materially changes the approved scope, revise the plan and confirm it with the caller before proceeding. You may summon council again to check a fix or challenge your reasoning, but consensus is not required.
 
 **Completion Criteria**: The configured council has completed its review, and you have considered and recorded the disposition of its findings without silently changing the approved scope.
 
-### Step 7: Prepare one staged change set for the human
+### Step 7: Submit the change for review
 
-After review approves the changes, confirm that every local commit since the starting commit is a checkpoint commit for this plan and has not been pushed or shared. Use a soft reset to move the branch back to the starting commit without discarding the changes. Then stage only the files changed for this plan. This removes the checkpoint commits and leaves one complete change set staged for the human to review and commit. Do not create a final commit or push the branch.
+Once verification and internal review are complete, prepare the final change set. Consolidate only local checkpoint commits confirmed to belong to this plan and never pushed or shared. Do not rewrite unrelated or shared history. If you cannot safely separate the work, stop and ask the caller.
 
-If an unrelated commit exists since the starting commit, or any checkpoint commit was pushed or shared, do not rewrite history. Stop and ask the human how to proceed. Do not include unrelated changes, `.env` files, or secrets in the staged diff.
+Unless the caller requested a different outcome, use the `create-review` skill. Give it the approved plan, verification report, established workspace, intended upstream, last verified upstream revision and relevant visual evidence. Follow its final upstream check immediately before submission and its monitoring steps after submission. Delegate implementation fixes and verify them before updating the review.
 
-**Completion Criteria**: The plan's changes are staged as one change set, any checkpoint commits are no longer in local history, and no final commit has been created. The human can review the staged changes and make the final commit.
+The default outcome is a draft review. Honor explicit instructions to keep the work local or leave it in another state instead.
+
+**Completion Criteria**: The review link, automated check results and disposition of findings have been returned to the caller, or the work has been left in the state explicitly requested by the caller.
 
 ### Step 8: Offer an optional walkthrough
 
-After the change set is staged, ask whether the caller wants a walkthrough of what was done. If they say yes, call the Skill tool with `walkthrough-changes` and follow it, using the approved plan and staged diff as the source. If they say no, stop here. Ask rather than assuming.
+After handoff, ask whether the caller wants a walkthrough of what was done. If they say yes, use the `walkthrough-changes` skill with the approved plan, completed changes and verification evidence. If they say no, stop here. Ask rather than assuming.
 
-The walkthrough is read-only. It does not change the staged set, create a commit, or push.
+The walkthrough is read-only. It does not modify the review, create additional commits or change the submission status.
 
-**Completion Criteria**: The caller has been walked through the finished change or given the chance to skip it, and the staged change set is unchanged.
+**Completion Criteria**: The caller has been walked through the finished change or given the chance to skip it.
 
 ## Things to keep in mind
 

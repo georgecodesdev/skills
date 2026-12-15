@@ -180,7 +180,7 @@ If the change did not warrant exploring different designs, put together a single
 
 * Work through the remaining visual and interaction decisions with the user. Consider the relevant viewport sizes and accessibility requirements.
 * Cover the state families that apply: data, interaction, form, content, system, and recovery. A missing state becomes part of the spec. Write the behavior as a short list. Add a Mermaid state diagram only when the flow branches.
-* Call the Skill tool with `council` in advise mode. Follow its roster and readiness checks and give it the selected design, interaction spec and the decision it should inform. Consider its feedback using your own judgment. Discuss any finding which would change an agreed decision with the user before proceeding.
+* Use the `council` skill in advise mode. Follow its roster and readiness checks and give it the selected design, interaction spec and the decision it should inform. Consider its feedback using your own judgment. Discuss any finding which would change an agreed decision with the user before proceeding.
 
 We want council to advise on the design we intend to build. There is no need to have council review every design we explored along the way or every revision the user requests.
 
@@ -194,7 +194,7 @@ Preserve the approved visual references and interaction spec for the plan's **Vi
 
 ### Step 6: Draft the plan
 
-After the user and you have aligned on the direction, and before writing the final plan, call the Skill tool with `council` in advise mode. Follow its roster and readiness checks and give it the agreed direction and the decision it should inform. Consider its findings yourself. If a finding would change the agreed direction, discuss it with the user before proceeding. The council does not approve the plan or make the decision for the user.
+After the user and you have aligned on the direction, and before writing the final plan, use the `council` skill in advise mode. Follow its roster and readiness checks and give it the agreed direction and the decision it should inform. Consider its findings yourself. If a finding would change the agreed direction, discuss it with the user before proceeding. The council does not approve the plan or make the decision for the user.
 
 Fill every section of the plan template below. Do not code. Save your plan as a single Markdown file in the repo/folder you are working in named `<SCOPE_SUMMARY>_PLAN.md`.
 
@@ -202,17 +202,17 @@ Your north star here is to create a proposal which is easy for a human to follow
 
 Write the plan in GitHub-flavored Markdown. Keep it easy to read on a phone and desktop, with short headings, scannable lists, narrow tables, and diagrams that fit a single column. Use the file tree and diagram guidance in **Plan presentation** below.
 
-Each implementation step needs a check that says how we will know it is done. Fill the **Verification setup** section and give every step in the **Implementation order** a **Check** block. Call the Skill tool with `verification-contract` for the format and rules. If a check cannot be run, name the gap for the user to resolve rather than inventing a pass condition.
+Each implementation step needs a check that says how we will know it is done. Fill the **Verification setup** section and give every step in the **Implementation order** a **Check** block. Use the `verification-contract` skill for the format and rules. If a check cannot be run, name the gap for the user to resolve rather than inventing a pass condition.
 
 **Completion Criteria**: The draft plan is saved as expected, and every implementation step has a filled Check block or is explicitly flagged as a verification gap.
 
 ### Step 7: Wait on user review/approval
 
-After saving the plan, ask whether the user wants a walkthrough before reviewing it. If they say yes, call the Skill tool with `walkthrough-changes` and follow it instead of dumping the whole plan into the conversation. When the walkthrough ends, show the plan path and return here to wait for approval. If they say no, present the plan and wait as usual. This is optional, so ask rather than assuming.
+After saving the plan, ask whether the user wants a walkthrough before reviewing it. If they say yes, use the `walkthrough-changes` skill and follow it instead of dumping the whole plan into the conversation. When the walkthrough ends, show the plan path and return here to wait for approval. If they say no, present the plan and wait as usual. This is optional, so ask rather than assuming.
 
 A walkthrough is not approval. Finishing the walkthrough does not start implementation. Only explicit authorization to execute moves the work into implementation.
 
-When the caller authorizes execution, call `approved-plan-workflow` with the plan path and established workspace.
+When the caller authorizes execution, use the `approved-plan-workflow` skill with the plan path and established workspace.
 
 **Completion Criteria**: The caller has been walked through the plan or given the chance to skip it, and explicit authorization to execute has been received before implementation begins.
 
