@@ -1,11 +1,11 @@
 ---
 name: approved-plan-workflow
-description: "Keeps the conversation with the caller clear while an orchestrator handles execution and follow-up work related to an approved plan."
+description: "Coordinates execution and follow-ups for approved plans or other explicitly approved bodies of work. The main agent tracks one orchestrator per assignment and keeps the caller's decisions visible across the conversation."
 ---
 
 # Approved plan workflow
 
-For work related to an approved plan, we want the caller to receive clear, useful information without having to follow every detail of execution.
+We want the caller to receive clear, useful information without having to follow every detail of execution, even when several assignments share a conversation.
 
 The caller is usually the human user, though it may also be another agent. The **main agent** stays in the conversation with the caller. The **orchestrator** carries out the task and coordinates the work needed to complete it.
 
@@ -43,23 +43,31 @@ The same relationship continues for later questions, walkthroughs, and requested
 
 ## Workflow
 
-Use this workflow when the caller authorizes execution of an approved plan, or asks a question, requests a walkthrough, or requests changes related to completed approved-plan work. Ordinary one-off requests do not enter this workflow.
+Use this workflow when the caller authorizes execution of a plan or another distinct body of work, and for related questions, walkthroughs and changes. Ordinary one-off requests do not enter this workflow. A conversation can contain several proposals. Only start work the caller has authorized.
 
 Run the steps below in order.
 
 ### Step 1: Confirm the request and configure the roles
 
-Understand what the caller is asking and identify the relevant approved plan or completed work. Use the context available in the conversation. If the request is unclear, ask the caller rather than guessing.
+Identify the approved assignments and any follow-ups from the conversation. If a request is unclear, ask the caller rather than guessing.
 
 Read the `orchestrator` settings from `~/.agent-workflow.json`. Confirm that the required model and reasoning level can be used in the current harness. If a required setting is missing or unusable, stop and tell the caller. Do not silently substitute another model or reasoning level.
 
 **Completion Criteria**: The request is clear, the relevant context is identified, and the required role settings are confirmed or a blocker has been reported.
 
-### Step 2: Start or resume the orchestrator
+### Step 2: Start or resume one orchestrator per assignment
+
+Give each distinct, approved body of work its own orchestrator. If two changes can be reviewed and delivered independently, assign them separately. Keep tasks that deliver one outcome together under one orchestrator, which can delegate them to workers.
+
+Run independent assignments concurrently where their workspaces and shared resources allow. Check for overlapping edits, ports, databases and test data. Isolate shared resources or sequence the affected tasks.
+
+When one task depends on another, keep them together if they deliver a single outcome. If the prerequisite is a separately approved deliverable, tell both orchestrators what the dependent assignment needs and how to tell when it is available. Let independent work continue. Once the first orchestrator confirms the prerequisite, pass the result to the second. Confirm with the caller before combining approved plans or changing their scope.
+
+#### Start or resume the assignment
 
 Give the orchestrator the caller's request, the relevant plan or completed work, and the context it needs.
 
-For approved-plan implementation, tell it to run `execute-changes`. For a follow-up, have it use the appropriate skill or workflow:
+For approved-plan implementation, tell the orchestrator to use `execute-changes`. For an approved assignment without a written plan, pass the explicit scope and agreed checks. Have the orchestrator follow the applicable workflow and maintain the execution record defined in `execute-changes`. Do not skip required planning. Route follow-ups to the assignment's owner:
 
 * A question may need investigation of the plan, code, or evidence.
 * A walkthrough uses `walkthrough-changes`.
@@ -71,7 +79,31 @@ Start or resume the orchestrator using the harness's supported mechanism. If the
 
 The orchestrator must be able to delegate when its task requires workers or council. If the harness cannot support the required delegation, tell the caller and ask how to proceed. Do not silently take over the orchestrator's work.
 
-**Completion Criteria**: The orchestrator has the task and context it needs, or the caller has been told what prevents it from starting.
+#### Track assignments in `work.md`
+
+Only the main agent maintains `~/.agent-workflow/threads/<thread-id>/work.md`. Use the conversation's stable ID. If none is available, choose a unique directory name once and give the caller the path. Create the directory and file with the first assignment. Keep them local.
+
+Use one heading per assignment and repeat this entry under `# Work`:
+
+```markdown
+# Work
+
+## Search filters
+- Orchestrator: <session-reference>
+- Workspace: /home/dev/projects/search-filters
+- Execution: .verification/search-filters/execution.md
+```
+
+* **Heading**: A short, unique name. Keep it stable across follow-ups.
+* **Orchestrator**: The current owner's session reference. Use `unassigned` when the session ends or there is no owner.
+* **Workspace**: The absolute path to the assigned worktree.
+* **Execution**: The path to `execution.md` relative to that worktree. Confirm it with the orchestrator.
+
+Update the entry in place when ownership or paths change. Keep completed entries for follow-ups. Progress, decisions, blockers and check results belong in `execution.md` and `report.md`. Routine progress requires no change to `work.md`.
+
+After an interruption or before routing a follow-up, read the index and confirm the session and workspace still exist. A session reference alone does not establish that an orchestrator is running. If a path is stale, locate the original work before proceeding.
+
+**Completion Criteria**: Each authorized assignment has an entry and an owner with the context it needs, or the caller knows what prevents it from starting.
 
 ### Step 3: Keep the caller informed
 
@@ -81,7 +113,9 @@ The orchestrator may return detailed questions, findings, and progress. Decide w
 
 **Surface important issues promptly.** Interrupt when a decision or authorization is needed, a significant blocker or material risk needs timely attention, or the agreed scope may need to change. Make clear what the caller needs to do and whether work can continue in the meantime.
 
-**Keep pending requests visible.** Once you ask the caller for a decision, approval, or other input, do not send further progress updates until they respond. If another decision or approval is needed, surface it clearly rather than withholding it. Answer any questions the caller asks while the request is pending. The orchestrator may continue work that does not depend on the answer.
+**Consider the whole conversation.** Combine related updates across assignments. Name the assignment whenever you ask for input and route each answer to the right orchestrator.
+
+**Keep pending requests visible.** While any request for input remains unresolved, hold routine updates and completion messages from all assignments, including finished review links and optional walkthrough offers. Let independent work continue. Surface other decisions that need the caller, answer direct questions and flag risks that cannot safely wait. Once all requests are resolved, summarize results that still matter and include the held review links.
 
 **Make each message easy to act on.** Lead with what changed for the caller, the decision needed, or the result. Use direct language and include only the context needed to understand it. For decisions, explain the options and recommendation when there is one. Preserve material risks, approval requirements, and inconclusive checks. Keep detailed evidence available in the report or on request. Use a visual when it makes the information easier to understand. Do not make an unverified claim sound certain.
 
@@ -105,7 +139,7 @@ If that session is unavailable, say so and re-establish context before continuin
 
 ### Step 5: Hand back the result
 
-When the orchestrator finishes, present a self-contained handoff. Lead with the outcome. Include the checks that matter, anything unresolved or unverified, where the work was left, and any next action. Do not reproduce the execution log.
+When an assignment finishes, follow Step 3's pending request rule before sending its handoff. Lead with the outcome and name the assignment. Include the review link where available, checks that matter, anything unresolved or unverified, where the work was left and any next action. Do not reproduce the execution log.
 
 Do not call incomplete work complete. If the orchestrator failed, stopped, or did not return a result, say so.
 

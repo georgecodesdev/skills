@@ -60,7 +60,7 @@ Use the same natural voice as the plan. Do not use em dashes, semicolons, or ove
 
 Write verification output under `.verification/<scope>/` at the root of the repo being changed, where `<scope>` matches the plan's scope summary. Each directory holds a `report.md`. Start a new report with the branch name, starting commit, and initial `git status --short` output, then add one entry per plan step with its expected result, command, observed output, and verdict. When resuming, keep the original report header and starting commit. Put logs, response bodies, screenshots, and other output in its `evidence/` directory. If the plan names another evidence location, record its path in the report and keep the report under `.verification/`.
 
-Keep `evidence/` and `scratch/` out of git. Commit `report.md` only when the work needs an auditable trail. Delete the scope directory once the change is merged and the trail is no longer needed.
+The orchestrator keeps `execution.md` beside `report.md` for each assignment. Follow the template and update rules in `execute-changes`. Keep `execution.md`, `evidence/` and `scratch/` out of git. Commit `report.md` only when the work needs an auditable trail. Delete the scope directory once the change is merged and the trail is no longer needed.
 
 ## Types of checks
 

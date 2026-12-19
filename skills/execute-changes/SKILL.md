@@ -19,7 +19,7 @@ First, resolve which plan you are executing. Use the plan the caller names. If n
 
 Resume the worktree recorded in the plan's **Workspace and upstream** section. Confirm the path, working branch and `git status --short` before running checks or delegating work. Give workers the same workspace. If the worktree is missing, the branch differs or existing work is at risk, ask the caller how to proceed. For an older plan without workspace details, confirm the workspace and upstream with the caller.
 
-Before implementation, fetch the selected remote or check the current local upstream. Compare it with the planning starting commit and inspect any changes in the workspace. If upstream has moved, assess the impact on the approved plan. Resolve material differences with the caller before proceeding. Fast-forward where safe. Do not overwrite local work or silently rewrite history.
+When resuming, read `execution.md` and reconcile active work as described below before changing the workspace. Before implementation, fetch the selected remote or check the current local upstream. Compare it with the planning starting commit and inspect any changes in the workspace. If upstream has moved, assess the impact on the approved plan. Resolve material differences with the caller before proceeding. Fast-forward where safe. Do not overwrite local work or silently rewrite history.
 
 Record the working branch, its starting commit after the upstream check, and the output of `git status --short`. When resuming, keep the starting commit recorded in the existing report. Keep the approved plan, disposable prototypes and report separate from code changes. Preserve unrelated work.
 
@@ -34,7 +34,35 @@ Use the `delegate-work` skill and resolve the worker model and reasoning level b
 
 Turn the Implementation order into a checklist. Create the report and save evidence under `.verification/<scope>/` at the root of the repo being changed, following `verification-contract`. For a new report, put the branch, starting commit, and initial `git status --short` output at the top. When resuming an existing report, keep its original starting commit and header. Check that the evidence and scratch folders are gitignored there. If a report already exists, read it and resume steps marked `fail` or `inconclusive`. Skip steps marked `pass` unless nearby code has changed.
 
-**Completion Criteria**: Every plan step has a command we can run or a clearly named gap, the verification setup is understood, and the checklist and report are ready.
+#### Maintain `execution.md`
+
+As the orchestrator, maintain `.verification/<scope>/execution.md` beside `report.md` in your assigned worktree. Use the plan's scope summary or a unique, stable scope for an approved assignment without a written plan. Read any existing record before creating one. Give the main agent the worktree and relative record path when you start or resume.
+
+```markdown
+# Search filters
+
+Plan: SEARCH_FILTERS_PLAN.md
+Workspace: /home/dev/projects/search-filters on feat/search-filters
+Current state: API complete. UI integration in progress.
+Decisions: Exclude archived results by default.
+Still running: UI worker <session-reference> is editing FilterPanel.
+Blocked: Pagination test needs the new API fixture.
+Next: Inspect the worker's diff, then rerun pagination.
+Evidence: report.md
+```
+
+Use the stable assignment name as the heading. Keep every field, using `None` where appropriate.
+
+* **Plan and workspace**: Link the approved plan or summarize the explicitly approved scope. Give the absolute worktree path and branch or revision.
+* **Current state and decisions**: State the phase, completed work and decisions or later instructions that affect what remains. Include the review link once available.
+* **Still running and blocked**: Identify active workers, processes and the work they own. Record outstanding dependencies, questions and what would unblock them.
+* **Next and evidence**: Give the next concrete action and link to the verification report. Keep commands, logs and verdicts in the report and its evidence directory.
+
+Update this snapshot when decisions, active work or blockers change, at phase boundaries and before pausing or handing back the result. Replace stale details instead of appending a history. Keep the file local and out of the review.
+
+On resume, reconcile the record with the plan or approved scope, report and actual workspace before assigning work. Confirm whether recorded workers and processes are still active. If ownership of ongoing edits is unclear, pause overlapping work until you can establish it.
+
+**Completion Criteria**: Every plan step has a command we can run or a clearly named gap, the verification setup is understood, and the checklist, execution record and report are ready.
 
 ### Step 2: Confirm the verification setup works
 
