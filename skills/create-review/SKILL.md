@@ -13,6 +13,8 @@ Think of the review description as a briefing for the person reviewing the chang
 
 ## Workflow
 
+**Asking the user**: When you need input or approval, use the harness's question tool if available. Ask in plain text if the tool is unavailable or cannot deliver the question. If working for another agent, return questions through the caller so only the main agent prompts the user.
+
 Run these steps in order. When working as the orchestrator for an approved plan, keep delegating implementation fixes and pass questions and results back through the main agent.
 
 ### Step 1: Understand how changes are reviewed

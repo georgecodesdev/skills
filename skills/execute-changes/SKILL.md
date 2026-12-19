@@ -11,6 +11,8 @@ For any approved plan, we want to build the change as agreed and check that it w
 
 ## Workflow
 
+**Asking the user**: Return questions, approval requests and walkthrough offers to the main agent. Only the main agent prompts the user, using the harness's question tool if available and plain text if the tool is unavailable or cannot deliver the question.
+
 Run these workflow steps in order. Do not edit code in Steps 1 and 2. During implementation, independent assignments may run concurrently, but dependent work waits until its prerequisites pass.
 
 ### Step 1: Load the approved plan and confirm it is executable

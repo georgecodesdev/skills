@@ -13,6 +13,8 @@ Use this skill from `plan-changes` before approval, or from `execute-changes` af
 
 ## Workflow
 
+**Asking the user**: Use the harness's question tool for each check-in if available. Ask in plain text if the tool is unavailable or cannot deliver the question. If working for another agent, return the check-in through the caller so only the main agent prompts the user.
+
 Run these steps in order. Do not edit code or change the plan during a walkthrough.
 
 ### Step 1: Read the source

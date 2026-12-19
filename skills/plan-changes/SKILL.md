@@ -15,6 +15,8 @@ Think and act like an owner of the codebase, not a drive-by contributor. Underst
 
 ## Workflow
 
+**Asking the user**: Whenever you need input, feedback or approval, use the harness's question tool if available. Ask in plain text if the tool is unavailable or cannot deliver the question. This applies throughout planning, including workspace choices, design rounds and final approval. If working for another agent, return questions through the caller so only the main agent prompts the user.
+
 Run these steps in order. Do not begin implementing the change until the user has approved the plan and authorized execution.
 
 During planning you may write disposable UI prototypes to help you and the user reach a shared understanding of the design. Keep these isolated from the implementation. Use mock data and avoid real side effects.
@@ -128,7 +130,7 @@ Interview the user about the remaining decisions until you reach a shared unders
 
 The tree needs to be worked in rounds. The frontier is every decision whose prerequisites are already aligned on: the questions you can ask now without guessing the answers you have not heard yet. Ask the whole frontier in one round: number each question and give your recommended answer. Then wait for the user's answers before the next round.
 
-Format a round like this:
+Group the round in one prompt where supported. Give each decision its own question and mark the recommended answer. If asking in plain text, format a round like this:
 
 ```text
 ❓ **Q1** - **<question title>**: <question body, might be multiple paragraphs, including multiple choices>

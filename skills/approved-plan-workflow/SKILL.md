@@ -43,6 +43,8 @@ The same relationship continues for later questions, walkthroughs, and requested
 
 ## Workflow
 
+**Asking the user**: Whenever you need input, feedback or approval, use the harness's question tool if available. Ask in plain text if the tool is unavailable or cannot deliver the question. Only the main agent prompts the user. Route questions from delegated agents through their callers. Reserve the tool for requests that need an answer, never routine updates.
+
 Use this workflow when the caller authorizes execution of a plan or another distinct body of work, and for related questions, walkthroughs and changes. Ordinary one-off requests do not enter this workflow. A conversation can contain several proposals. Only start work the caller has authorized.
 
 Run the steps below in order.

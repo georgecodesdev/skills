@@ -20,6 +20,8 @@ Each review pass is expected to be extremely thorough and rigorous. Measure twic
 
 ## Workflow
 
+**Asking the user**: When you need input or approval, use the harness's question tool if available. Ask in plain text if the tool is unavailable or cannot deliver the question. If working for another agent, return questions through the caller so only the main agent prompts the user.
+
 Run these steps in order. Note that this is a read-only operation and you are forbidden from making code changes as part of this process. Your job is to review the changes, not make code changes yourself. You are also forbidden from stashing/committing or modifying the state of the git repo(s) in any way.
 
 ### Step 1: Determine what files are in-scope for the review

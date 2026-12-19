@@ -13,6 +13,8 @@ Use this skill when a check fails during implementation or when a bug is reporte
 
 ## Workflow
 
+**Asking the user**: When you need input or approval, use the harness's question tool if available. Ask in plain text if the tool is unavailable or cannot deliver the question. If working for another agent, route requests for human approval through the caller. Only the main agent prompts the user.
+
 Run these steps in order. Do not make the fix before Step 5. If the approved plan or Harness allows temporary instrumentation, keep it isolated from the real system and remove it when you are done.
 
 ### Step 1: Reproduce on the real surface
