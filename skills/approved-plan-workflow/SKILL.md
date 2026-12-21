@@ -133,11 +133,11 @@ If the caller asks for status, check the orchestrator's actual state. Do not ass
 
 Only for a walkthrough. Skip this step for other tasks.
 
-When the orchestrator uses `walkthrough-changes`, present one part at a time, wait for the caller, and pass their response back to the same orchestrator session.
+When the orchestrator uses `walkthrough-changes`, relay the complete walkthrough or its verified link in one response. The caller controls the pace. Never ask for confirmation between steps. Pass questions and feedback back to the same orchestrator session.
 
 If that session is unavailable, say so and re-establish context before continuing. Do not claim the earlier session resumed.
 
-**Completion Criteria**: Each walkthrough part is presented and the caller's response is returned before the next part.
+**Completion Criteria**: The caller has the complete walkthrough in a format they can view. Feedback reaches the orchestrator.
 
 ### Step 5: Hand back the result
 

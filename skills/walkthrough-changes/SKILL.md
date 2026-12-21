@@ -1,109 +1,76 @@
 ---
 name: walkthrough-changes
-description: "Walks a user through a plan or completed change one part at a time, showing a visual that fits each part and waiting before continuing. Use when the user asks to be walked through a plan or change instead of being given a summary."
+description: "Create an interactive visual walkthrough of a plan or completed change. Explain what changes, why it matters and how it fits into the code. Let the reader explore the architecture and source at their own pace."
 ---
 
 # Walkthrough changes
 
-For a plan or completed change, explain the work in the order a person would understand it. Show one part, ground it in the real files and methods, and stop before moving on. This is a presentation workflow, not implementation, planning, or review.
+## 1. Purpose and principles
 
-Use this skill from `plan-changes` before approval, or from `execute-changes` after handoff.
+Explain the work as you would to a colleague at a whiteboard. The reader should be able to explain the change, the reasoning behind it and its consequences without reading the plan first.
 
-**Terminology**: Throughout this skill, the **caller** is the party invoking the skill. The caller may be the human user directly, or another agent acting on the user's behalf. Any instruction to clarify something with, receive instructions from, report something to, or hand work back to the user should be understood as referring to the caller unless the surrounding context explicitly means an end-user of the software being changed.
+Use this skill directly, from `plan-changes` before approval or from `execute-changes` after handoff. Keep the Markdown plan as the source of truth. Create a separate walkthrough and leave the plan and application code untouched.
 
-## Workflow
+## 2. Understand the change
 
-**Asking the user**: Use the harness's question tool for each check-in if available. Ask in plain text if the tool is unavailable or cannot deliver the question. If working for another agent, return the check-in through the caller so only the main agent prompts the user.
+Read the full plan or diff, relevant implementation and verification evidence. For completed work, compare the old and new revisions. Trace the path from the entry point to the result the reader cares about.
 
-Run these steps in order. Do not edit code or change the plan during a walkthrough.
+Identify where the current behavior falls short, why the chosen approach addresses it, what stays the same and how to check the result. Distinguish observed facts, proposals, assumptions and open decisions.
 
-### Step 1: Read the source
+**Completion criteria:** You can state the change in one sentence and support each claim with evidence.
 
-Read the plan, diff, or commit in full before presenting anything. Do not work from a summary or memory.
+## 3. Design the visual narrative
 
-Find:
+Start with the question the reader needs answered. Decide what they need to see to understand it. Choose the visual approach, order and number of steps that best explain this particular change.
 
-* the problem and how the current approach works today
-* the change in one sentence, using "Given ___, do ___"
-* the implementation order or the order the change runs in
-* what stays unchanged and which edge cases matter
-* how the change is proved
+Give each step one idea. Carry familiar elements forward so the reader can see what changed and why. Show the reasoning behind important decisions, including trade-offs that affected the choice. Cover material risks, boundaries, open questions and how success will be verified.
 
-**Completion Criteria**: The change is understood well enough to explain its parts in order, with no missing facts being guessed.
+Use the plan to check coverage. Let the explanation follow the reader’s train of thought.
 
-### Step 2: Choose the order and visuals
+**Completion criteria:** The main walkthrough explains the whole decision even if the reader never opens the technical details.
 
-Break the change into parts. Each part should carry one idea.
+## 4. Visual design and interaction
 
-Use this order unless the source calls for something clearer:
+Prefer interactive HTML. Deliver it as a single self-contained file. Put CSS in `<style>` and JavaScript in `<script>`. Inline SVG and embed any other required assets so the walkthrough works without sibling files, a build step or network requests.
 
-1. the problem and current path
-2. the proposed shape
-3. the change, one new thing at a time
-4. the boundaries and edge cases
-5. the proof
+Give the visual most of the space. Use a short heading and a sentence or two to direct attention to what matters. Animate transitions when motion makes cause and effect clearer.
 
-Choose the visual that fits the part. Do not make every part a graph.
+Design for a phone first. Keep navigation stable, show progress and let the reader go back, advance and replay. Label actions by what they do. Support touch, keyboard navigation and reduced motion. Use labels alongside color.
 
-**Completion Criteria**: Each part has one idea, a visual, and the real files, classes, or methods it will name.
+**Completion criteria:** The reader can follow the change at their own pace and revisit any step without losing context.
 
-### Step 3: Present one part
+## 5. Architecture and source code exploration
 
-Present exactly one part, then stop. Use:
+Offer a collapsed **Where this happens in code** section at each relevant step. Start with a small, consistent map showing the entry point, affected component, dependencies and downstream result. Highlight where the current step fits.
 
-* a short, spoken introduction
-* one visual
-* one question asking whether to continue
+Let the reader select a component to see its responsibility and the code behind it. Explain how the highlighted lines produce the behavior above. Show the existing and proposed paths together when the difference matters.
 
-Talk like an engineer walking a colleague through the change. Do not answer the question yourself or introduce the next part before the caller responds.
+Use short, syntax-highlighted excerpts with paths, methods, line numbers and revisions where available. Preserve indentation and wrap long lines cleanly. Label proposed code, pseudocode and simulations. For unwritten code, show the planned location and contract.
 
-**Completion Criteria**: One part has been explained with a visual and a clear stopping point.
+**Completion criteria:** The reader can trace a visible change to the responsible code and return to the same step.
 
-### Step 4: Wait and adjust
+## 6. Quality and verification
 
-Wait for the caller. If they confirm, present the next part. If they ask a question or the part did not land, answer or rework that part before continuing.
+Check the walkthrough against the plan, source and evidence. Verify the architecture, values, examples and highlighted lines. Make clear what was tested, what was simulated and what remains unknown.
 
-For a plan, reaching the end of the walkthrough is not approval. Return to `plan-changes` and wait for the user's explicit approval before implementation can begin.
+For HTML, open the file on its own with network access disabled and check that the visuals and controls work. Render at phone and desktop widths. Inspect screenshots and exercise navigation, architecture exploration and expanded code. Check readability, clipping, touch targets, keyboard access, reduced motion and script errors. Fix issues and repeat. Disclose any checks you could not perform.
 
-**Completion Criteria**: The caller confirms each part before the next one is presented.
+**Completion criteria:** The explanation is accurate, the visuals carry the reasoning and the controls work on the intended client.
 
-### Step 5: Close
+## 7. Delivery across clients
 
-When all parts are understood, close with one sentence about the change and one sentence about what stays the same. Do not repeat the whole walkthrough.
+Check what the current client can display. Prefer an inline interactive render. Otherwise use a browser preview or a verified private link the reader can reach. Use an authorized connection, serve only the intended artifact and state when access expires. Never publish private source or open a public tunnel.
 
-Point to the plan file or commit that the walkthrough came from.
+If interaction is unavailable, deliver the full sequence of annotated visuals in one response, with architecture and source details below. Use compact text diagrams if needed.
 
-**Completion Criteria**: The caller has a complete understanding of the change and knows where to read it.
+Share the complete walkthrough once, with a short takeaway and the plan path or commit. Never ask for confirmation between steps.
 
-## Visuals
+**Completion criteria:** The reader can access the entire walkthrough from their device.
 
-Pick the form that fits the idea:
+## 8. Feedback and iteration
 
-* **Mermaid** for a real call chain, dependency graph, branch, or state change.
-* **Sequence diagram** for a runtime interaction across participants.
-* **Pseudocode** for a branch, loop, or contract.
-* **Directory tree** for where code lives. Use `[new]`, `[modified]`, and `[removed]`.
-* **Table** for a comparison or a small set of cases.
-* **Before and after** when the important thing is what changed.
-* **Screenshot or state sequence** when the surface is visual. Show the approved or built screen, one screenshot per state.
-* **Plain text** for a short flow or ordering.
+Address feedback at the relevant step. If the explanation missed the point, reconsider what the reader needs to see. Preserve the parts that worked. When the source changes, update affected visuals, excerpts and claims, then repeat the relevant checks.
 
-A filter, list, config change, or one-line branch usually reads better as a table or code block than as a graph.
+When working through another agent, return the artifact and feedback through that agent. Return to the invoking workflow when finished. A walkthrough never grants approval to implement a plan.
 
-## Grounding and highlighting
-
-Name the actual files, classes, and methods. Show who calls whom when that is part of the idea. A reader should be able to open anything named in the walkthrough.
-
-Highlight the one thing that changes in each visual. Use `classDef` in Mermaid, change markers in a tree, a changed row in a table, or the proposed side of a before-and-after. A baseline visual has nothing highlighted. If everything is highlighted, nothing is.
-
-Always show the new behavior against the current behavior. Do not present a new method or service without showing where it fits.
-
-## Things to keep in mind
-
-* **One part per turn**: If a part introduces two ideas, split it.
-* **Show rather than summarize**: Do not put a wall of text around a small visual.
-* **Use the plan's language**: Background, Smallest design, How the current approach works today, Proposed approach, and Non-goals are useful when they fit.
-* **Keep the check-in plain**: Ask whether to continue. Do not use a recommended answer for a comprehension check.
-* **Keep it optional**: A walkthrough should be offered, not assumed.
-* **Writing style**: Write the walkthrough and your messages the way a person would normally speak. Do not include em dashes, semicolons, or overly formal phrasing.
-* **Delegation**: For a large plan or diff, use the `delegate-work` skill for the brief and the report.
+**Completion criteria:** The walkthrough reflects the latest source and feedback. Approval remains an explicit decision for the user.
