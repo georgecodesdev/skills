@@ -61,6 +61,8 @@ Use motion deliberately. Animate meaningful transitions so the reader can observ
 
 Establish a coherent visual language appropriate to the subject. Give careful consideration to composition, typography, spacing, scale, color, contrast and visual hierarchy.
 
+Choose typefaces that suit the subject. Use complementary styles to distinguish headings, explanations and code. Avoid repeating the same font pairing across walkthroughs.
+
 Make it immediately apparent where the reader should look and what has changed. Give the primary illustration sufficient space and adapt the composition to the available screen.
 
 Avoid:
@@ -83,7 +85,14 @@ Keep the experience intuitive. The reader should never need to learn how to oper
 
 ### Implementation
 
-Deliver a single self-contained HTML file. Put CSS in `<style>` and JavaScript in `<script>`. Inline SVG and embed other required assets. The walkthrough must work without sibling files, external dependencies, a build step or network requests.
+Deliver a single HTML file that opens without sibling files or a build step. Put custom CSS in `<style>` and vanilla JavaScript in `<script>`. Use inline SVG for icons and embed other artwork.
+
+Allow only these two external dependencies, loaded over HTTPS from `cdn.jsdelivr.net/npm/` with exact package versions:
+
+- **Tailwind CSS:** Use `@tailwindcss/browser` for layout, spacing and responsive styling.
+- **Typography:** Load stylesheets and font files from `@fontsource` or `@fontsource-variable`. Verify each font is licensed under SIL OFL 1.1, MIT or Apache 2.0. Choose freely within those licenses.
+
+Retain required license notices. Do not load Google Fonts, other scripts, icon libraries or remote assets. Make no other network requests. Keep the explanation readable and navigation usable if the CDN is unavailable.
 
 Design for mobile and desktop. Adapt the composition to make effective use of each screen size. Support touch, keyboard navigation and reduced motion.
 
@@ -165,7 +174,7 @@ Clearly distinguish observed behavior, proposed behavior, simulations and unveri
 
 ### Runtime verification
 
-Open the HTML independently with network access disabled. Render and inspect it at mobile and desktop widths.
+Open the HTML independently at mobile and desktop widths. Check that the intended styles and fonts render and that every network request matches the package and version rules above. Reload with the CDN blocked and the cache disabled to check readability and navigation.
 
 Exercise all navigation, animations, interactive elements, architecture exploration and expanded source code.
 
