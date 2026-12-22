@@ -21,41 +21,159 @@ Identify where the current behavior falls short, why the chosen approach address
 
 ## 3. Design the visual narrative
 
-Start with the question the reader needs answered. Decide what they need to see to understand it. Choose the visual approach, order and number of steps that best explain this particular change.
+Before building anything, step back from the source material and think about how you would teach this change to another engineer.
 
-Give each step one idea. Carry familiar elements forward so the reader can see what changed and why. Show the reasoning behind important decisions, including trade-offs that affected the choice. Cover material risks, boundaries, open questions and how success will be verified.
+Imagine you have a whiteboard, a pen and the ability to animate anything you draw. What would you draw? What would you demonstrate? What would you want the reader to discover as they progress?
 
-Use the plan to check coverage. Let the explanation follow the reader’s train of thought.
+Identify:
 
-**Completion criteria:** The main walkthrough explains the whole decision even if the reader never opens the technical details.
+- The central concept the reader needs to understand.
+- The objects, relationships and interactions that make it understandable.
+- What happens today and where the problem occurs.
+- What changes and why those changes solve the problem.
+- What the reader should see happening at each stage.
+
+Consider multiple visual approaches before choosing the one that communicates the change most clearly. Make this decision independently without requesting approval.
+
+Design the explanation from first principles. The structure of the source document should not dictate the structure of the walkthrough.
+
+Where appropriate, maintain a continuous visual scene across steps. Introduce, transform, move or remove elements as the explanation progresses. Preserve the reader's spatial understanding and let them observe the consequences of each change.
+
+Give each step one idea. Cover the reasoning behind important decisions, material trade-offs, risks, boundaries, open questions and verification.
+
+**Completion criteria:** You have a coherent visual narrative that communicates the entire change, with a clear purpose for every step.
 
 ## 4. Visual design and interaction
 
-Prefer interactive HTML. Deliver it as a single self-contained file. Put CSS in `<style>` and JavaScript in `<script>`. Inline SVG and embed any other required assets so the walkthrough works without sibling files, a build step or network requests.
+Create a thoughtfully designed, interactive visual explanation specific to the subject.
 
-Give the visual most of the space. Use a short heading and a sentence or two to direct attention to what matters. Animate transitions when motion makes cause and effect clearer.
+The visualization should carry the explanation. Use concise language to provide context, clarification and technical precision.
 
-Design for a phone first. Keep navigation stable, show progress and let the reader go back, advance and replay. Label actions by what they do. Support touch, keyboard navigation and reduced motion. Use labels alongside color.
+### Illustration and animation
 
-**Completion criteria:** The reader can follow the change at their own pace and revisit any step without losing context.
+Draw the system and demonstrate how it behaves. Show relationships, interactions, decisions, transformations and changes in state.
+
+Use the full capabilities of HTML, CSS, SVG, Canvas and JavaScript where appropriate. Exercise creative judgment when choosing how to represent the subject.
+
+Use motion deliberately. Animate meaningful transitions so the reader can observe what happens, understand why it happens and follow the consequences.
+
+### Visual craftsmanship
+
+Establish a coherent visual language appropriate to the subject. Give careful consideration to composition, typography, spacing, scale, color, contrast and visual hierarchy.
+
+Make it immediately apparent where the reader should look and what has changed. Give the primary illustration sufficient space and adapt the composition to the available screen.
+
+Avoid:
+
+- Generic dashboards and collections of text cards.
+- Excessive containers, badges, pills and decorative elements.
+- Statistics presented as decoration.
+- Repetitive slide layouts that ignore the subject.
+- Walls of text or styled reproductions of the source document.
+- Animation that serves no explanatory purpose.
+- Unnecessary visual complexity.
+
+Every element should contribute to understanding.
+
+### Interaction
+
+Allow the reader to progress at their own pace. Provide clear navigation, progress, Back and Replay controls. Introduce additional interactions when experimenting, exploring or manipulating the visualization helps explain an idea.
+
+Keep the experience intuitive. The reader should never need to learn how to operate the walkthrough before understanding its content.
+
+### Implementation
+
+Deliver a single self-contained HTML file. Put CSS in `<style>` and JavaScript in `<script>`. Inline SVG and embed other required assets. The walkthrough must work without sibling files, external dependencies, a build step or network requests.
+
+Design for mobile and desktop. Adapt the composition to make effective use of each screen size. Support touch, keyboard navigation and reduced motion.
+
+**Completion criteria:** The walkthrough feels purposefully illustrated, visually coherent and easy to explore. The reader can understand the central concept primarily through the visuals.
 
 ## 5. Architecture and source code exploration
 
-Offer a collapsed **Where this happens in code** section at each relevant step. Start with a small, consistent map showing the entry point, affected component, dependencies and downstream result. Highlight where the current step fits.
+Offer a collapsed **Where this happens in code** section at each relevant step.
 
-Let the reader select a component to see its responsibility and the code behind it. Explain how the highlighted lines produce the behavior above. Show the existing and proposed paths together when the difference matters.
+The reader should be able to move naturally from a high-level conceptual understanding to the lowest relevant implementation detail.
 
-Use short, syntax-highlighted excerpts with paths, methods, line numbers and revisions where available. Preserve indentation and wrap long lines cleanly. Label proposed code, pseudocode and simulations. For unwritten code, show the planned location and contract.
+### Architecture
 
-**Completion criteria:** The reader can trace a visible change to the responsible code and return to the same step.
+Construct an interactive architectural drawing grounded in the actual codebase.
+
+Show:
+
+- Where execution begins.
+- The relevant components and their responsibilities.
+- How those components communicate.
+- Where information originates, travels and changes.
+- Which components are being introduced, modified or removed.
+- How the current step fits into the wider system.
+
+Highlight the relevant execution path and preserve architectural orientation between steps.
+
+A collection of selectable filenames, buttons or code excerpts alone does not constitute an architecture visualization.
+
+### Exploring the implementation
+
+Allow the reader to select individual components and inspect their responsibilities, relationships and relevant implementation.
+
+Connect the visual explanation directly to the code. Explain what each significant change accomplishes, why it is necessary and how it contributes to the overall solution.
+
+Where useful, demonstrate execution, changing values, function calls and before-and-after behavior alongside the source.
+
+### Source presentation
+
+Use short, accurately formatted code excerpts with:
+
+- Repository paths and method names.
+- Line numbers and revisions where available.
+- Language-appropriate syntax highlighting.
+- Emphasis on the relevant expressions.
+- Clear distinctions between existing, proposed and removed code.
+
+Preserve indentation and wrap long lines cleanly. Label simulations, pseudocode and proposed implementations explicitly.
+
+**Completion criteria:** The reader can understand the overall architecture, locate the proposed changes within it and trace each important behavior to its implementation.
 
 ## 6. Quality and verification
 
-Check the walkthrough against the plan, source and evidence. Verify the architecture, values, examples and highlighted lines. Make clear what was tested, what was simulated and what remains unknown.
+Review the completed walkthrough from the perspective of someone unfamiliar with the change.
 
-For HTML, open the file on its own with network access disabled and check that the visuals and controls work. Render at phone and desktop widths. Inspect screenshots and exercise navigation, architecture exploration and expanded code. Check readability, clipping, touch targets, keyboard access, reduced motion and script errors. Fix issues and repeat. Disclose any checks you could not perform.
+Inspect the rendered result rather than relying on the generated source alone.
 
-**Completion criteria:** The explanation is accurate, the visuals carry the reasoning and the controls work on the intended client.
+### Visual review
+
+Critically evaluate the walkthrough against the following questions:
+
+- **Visual communication:** If the explanatory paragraphs were hidden, would the visuals still communicate the central idea?
+- **Originality:** Does the visualization feel designed specifically for this problem?
+- **Clarity:** Is it immediately obvious where to look and what is happening?
+- **Continuity:** Can the reader follow the subject as it changes?
+- **Motion:** Does each animation improve understanding?
+- **Architecture:** Can the reader see how the relevant components relate to one another?
+- **Technical depth:** Can the reader connect the explanation to the implementation?
+- **Restraint:** Can anything be removed without losing understanding?
+- **Craftsmanship:** Does the result demonstrate deliberate visual design?
+- **Completeness:** Will the reader understand what is changing, why and how?
+
+If the walkthrough falls short, reconsider the visual approach, redesign the affected sections and inspect the result again.
+
+### Technical accuracy
+
+Check the walkthrough against the plan, source code and verification evidence. Verify architectural relationships, examples, values, filenames and highlighted expressions.
+
+Clearly distinguish observed behavior, proposed behavior, simulations and unverified outcomes.
+
+### Runtime verification
+
+Open the HTML independently with network access disabled. Render and inspect it at mobile and desktop widths.
+
+Exercise all navigation, animations, interactive elements, architecture exploration and expanded source code.
+
+Check readability, clipping, visual hierarchy, touch targets, keyboard accessibility, reduced motion and script errors.
+
+Correct issues and repeat the checks. Disclose anything you could not verify.
+
+**Completion criteria:** The walkthrough meets the visual and technical quality requirements, accurately communicates the change and works on the intended client.
 
 ## 7. Delivery across clients
 
