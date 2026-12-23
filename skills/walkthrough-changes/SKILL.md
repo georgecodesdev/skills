@@ -49,6 +49,12 @@ Create a thoughtfully designed, interactive visual explanation specific to the s
 
 The visualization should carry the explanation. Use concise language to provide context, clarification and technical precision.
 
+### T3 Code
+
+When working in T3 Code, check how the current client renders HTML before designing the walkthrough. Read the agent instructions and design system guidance supplied by T3 Code, including the descriptions and input schemas for `html_preview` and `html_render` when available. Follow the active renderer’s rules for layout, sizing, theme variables, assets and sandbox behavior. If anything is unclear, consult the [visual replies documentation](https://t3.codes/docs/html-renders) and the renderer source for the installed version when available.
+
+Use `html_preview` when available to check the walkthrough at phone and conversation widths in light and dark modes. Inspect the screenshots, measured height, console messages and missing assets. Fix issues and preview again before publishing with `html_render`. If inline rendering is unavailable, follow section 7.
+
 ### Illustration and animation
 
 Draw the system and demonstrate how it behaves. Show relationships, interactions, decisions, transformations and changes in state.
